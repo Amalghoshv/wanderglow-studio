@@ -116,7 +116,7 @@ export function ContactMapSection() {
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8 grid lg:grid-cols-2 gap-16 lg:gap-32 items-center">
         {/* Left intro */}
-        <div className="text-white max-w-xl">
+        <div className="text-white max-w-xl reveal-left">
           <p className="text-accent-glow font-semibold tracking-widest text-xs uppercase mb-3">Get in touch</p>
           <h2 className="font-display text-4xl sm:text-5xl mb-5 leading-tight">
             Find us in Mannarkkad — <span className="italic text-accent-glow">reach us anywhere</span>.
@@ -168,7 +168,7 @@ export function ContactMapSection() {
         </div>
 
         {/* Form card */}
-        <div className="bg-card/95 backdrop-blur-xl border border-white/30 rounded-3xl p-8 sm:p-10 shadow-glow relative overflow-hidden group">
+        <div className="bg-card/95 backdrop-blur-xl border border-white/30 rounded-3xl p-8 sm:p-10 shadow-glow relative overflow-hidden group reveal-right">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-brand" />
           
           <div className="mb-8">
@@ -269,7 +269,7 @@ export function ContactMapSection() {
               type="submit"
               size="xl"
               disabled={loading}
-              className="w-full bg-gradient-brand text-white shadow-glow transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] font-bold text-lg h-14 rounded-xl mt-2"
+              className="btn-shine w-full bg-gradient-brand text-white shadow-glow transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] font-bold text-lg h-14 rounded-xl mt-2"
             >
               {loading ? (
                 <div className="flex items-center gap-3">

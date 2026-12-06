@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { HelpCircle, ArrowRight } from "lucide-react";
 import { faqItems } from "@/data/faq";
@@ -23,7 +24,7 @@ export function FaqSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-item">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-semibold uppercase tracking-widest mb-4">
               <HelpCircle size={14} /> Common Questions
@@ -44,10 +45,11 @@ export function FaqSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {faqItems.map((item) => (
+          {faqItems.map((item, i) => (
             <article
               key={item.question}
-              className="p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-soft hover:border-accent/40 transition-all duration-300"
+              style={{ "--reveal-delay": `${i * 75}ms` } as CSSProperties}
+              className="reveal-item card-lift p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-soft hover:border-accent/40 hover:shadow-card"
             >
               <h3 className="font-display text-xl sm:text-2xl text-foreground mb-3 leading-snug">
                 {item.question}

@@ -21,10 +21,16 @@ export function SiteNav() {
   const hasHeroImage = pathname !== "/packages-overview";
   
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -54,6 +60,11 @@ export function SiteNav() {
           : "bg-transparent py-2 sm:py-4",
       )}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-[2px] bg-gradient-brand transition-[width] duration-150 ease-out"
+        style={{ width: `${scrollProgress}%` }}
+      />
       <div className="mx-auto max-w-7xl px-6 lg:px-8 flex items-center justify-between h-14 sm:h-20">
         <Link to="/" className="flex items-center gap-1 group transition-smooth">
           {/* Desktop Logo */}

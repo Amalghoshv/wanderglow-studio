@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   GraduationCap, Factory, Briefcase, Users, Map, Globe, Heart,
@@ -35,7 +36,7 @@ export function CoreServices() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 sm:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 sm:mb-16 reveal-item">
           <div className="max-w-2xl">
             <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Our Expertise</p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-foreground">
@@ -58,7 +59,8 @@ export function CoreServices() {
             {travelAssistance.map((s, i) => (
               <div
                 key={s.title}
-                className={`group relative p-8 rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 flex flex-col ${
+                style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}
+                className={`reveal-item card-lift group relative p-8 rounded-3xl overflow-hidden flex flex-col ${
                   i === 1 
                     ? "bg-gradient-brand text-white shadow-glow hover:shadow-glow-lg" 
                     : "bg-card shadow-soft border border-border hover:border-accent/40 hover:shadow-card"
@@ -97,11 +99,15 @@ export function CoreServices() {
           </h3>
           
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
-            {tourCategories.map((s) => (
-              <li key={s.title}>
+            {tourCategories.map((s, i) => (
+              <li
+                key={s.title}
+                style={{ "--reveal-delay": `${i * 45}ms` } as CSSProperties}
+                className="reveal-item"
+              >
                 <Link
                   to="/packages-overview"
-                  className="group flex items-center gap-5 p-4 rounded-2xl hover:bg-card hover:shadow-soft transition-all duration-300 border border-transparent hover:border-border/60"
+                  className="group flex items-center gap-5 p-4 rounded-2xl hover:bg-card hover:shadow-soft hover:translate-x-1 transition-all duration-300 border border-transparent hover:border-border/60"
                 >
                   <div className="w-14 h-14 rounded-full bg-muted/50 text-muted-foreground group-hover:bg-gradient-brand group-hover:text-white group-hover:shadow-glow flex items-center justify-center shrink-0 transition-all duration-500">
                     <s.icon size={22} strokeWidth={1.5} />

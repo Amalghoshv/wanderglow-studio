@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Star, Award, Users, MapPin, Quote } from "lucide-react";
 import goaImg from "@/assets/dest-goa.jpg";
 import heroThumbImg from "@/assets/hero-kerala-thumb.jpg";
@@ -12,7 +13,7 @@ export function CompanyOverview() {
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
           
           {/* Images Section */}
-          <div className="relative mb-20 sm:mb-0">
+          <div className="relative mb-20 sm:mb-0 reveal-left">
             <div className="absolute -inset-4 bg-gradient-brand rounded-3xl blur-2xl opacity-20" />
             
             <div className="relative grid grid-cols-2 gap-4">
@@ -74,7 +75,7 @@ export function CompanyOverview() {
           </div>
 
           {/* Text Section */}
-          <div className="relative z-10 lg:pl-6">
+          <div className="relative z-10 lg:pl-6 reveal-right">
             <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Company Overview</p>
             <h2 className="font-display text-4xl sm:text-5xl text-foreground mb-6 leading-tight">
               Your <span className="text-gradient-brand">Trusted</span> Travel Partner in Kerala.
@@ -94,9 +95,13 @@ export function CompanyOverview() {
                 { icon: MapPin, title: "End-to-End Solutions", desc: "From tickets to accommodations." },
                 { icon: Users, title: "Seamless Journeys", desc: "We manage every single detail." },
                 { icon: Star, title: "Trusted Partner", desc: "Unwavering commitment to quality." },
-              ].map((f) => (
-                <li key={f.title} className="flex gap-4 items-start">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center shrink-0">
+              ].map((f, i) => (
+                <li
+                  key={f.title}
+                  style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}
+                  className="reveal-item group flex gap-4 items-start"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
                     <f.icon size={22} strokeWidth={1.5} />
                   </div>
                   <div>

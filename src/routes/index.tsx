@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ContactMapSection } from "@/components/contact-map-section";
 import { InternationalTrips } from "@/components/international-trips";
 import { CoreServices } from "@/components/core-services";
@@ -50,23 +51,7 @@ const destinations = [
 export function Index() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    const revealElements = document.querySelectorAll(".reveal");
-    revealElements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+  useScrollReveal(pathname);
 
   useEffect(() => {
     const targetId = pathname.slice(1);
@@ -93,7 +78,7 @@ export function Index() {
           srcSet={`${heroImg640} 640w, ${heroImg} 1400w`}
           sizes="100vw"
           alt="Kerala backwaters at golden hour"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover animate-hero-breathe"
           width={1400}
           height={933}
           fetchPriority="high"
@@ -115,7 +100,7 @@ export function Index() {
               Packlogue Holidays curates immersive journeys — from the misty Kerala backwaters to global wonders. Experience the best tour packages from the most trusted travel agency in Palakkad.
             </p>
             <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-              <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
+              <Button asChild variant="hero" size="xl" className="w-full sm:w-auto btn-shine">
                 <Link to="/destinations">
                   Explore Destinations <ArrowRight className="ml-1" />
                 </Link>
@@ -162,7 +147,7 @@ export function Index() {
       <section id="destinations" className="py-12 sm:py-24 bg-gradient-soft relative overflow-hidden reveal">
         <div className="absolute inset-0 bg-gradient-mesh opacity-40" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-item">
             <div>
               <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Popular places</p>
               <h2 className="font-display text-4xl sm:text-5xl text-foreground max-w-xl">
@@ -175,10 +160,11 @@ export function Index() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {destinations.map((d) => (
+            {destinations.map((d, i) => (
               <div
                 key={d.name}
-                className="group relative rounded-2xl overflow-hidden shadow-card hover:shadow-glow transition-smooth aspect-[4/5]"
+                style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}
+                className="reveal-item card-lift group relative rounded-2xl overflow-hidden shadow-card hover:shadow-glow aspect-[4/5]"
               >
                 <img
                   src={d.img}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Plane, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -52,7 +53,7 @@ export function InternationalTrips() {
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[80px] -translate-x-1/2 translate-y-1/2" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal-item">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-semibold uppercase tracking-widest mb-4">
               <Plane size={14} /> Go Beyond Borders
@@ -71,10 +72,11 @@ export function InternationalTrips() {
 
         {/* CSS Scroll Snapping Carousel */}
         <div className="flex overflow-x-auto snap-x snap-mandatory pb-8 -mx-6 px-6 lg:mx-0 lg:px-0 gap-4 sm:gap-6 style-scroll">
-          {destinations.map((d) => (
+          {destinations.map((d, i) => (
             <div 
               key={d.name} 
-              className="shrink-0 snap-start relative rounded-2xl overflow-hidden group shadow-soft hover:shadow-card transition-all duration-500 w-[260px] sm:w-[320px] aspect-[4/5]"
+              style={{ "--reveal-delay": `${Math.min(i, 5) * 75}ms` } as CSSProperties}
+              className="reveal-item card-lift shrink-0 snap-start relative rounded-2xl overflow-hidden group shadow-soft hover:shadow-card w-[260px] sm:w-[320px] aspect-[4/5]"
             >
               <img
                 src={d.img}

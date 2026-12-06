@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Train, Compass, ArrowRight, CheckCircle2, ChevronRight, CalendarDays, MapPin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 import heroImg from "@/assets/hero-kerala-640.jpg";
 import tajImg from "@/assets/dest-taj.jpg";
@@ -103,6 +104,8 @@ const packageData = [
 function PackagesPage() {
   const [activeTab, setActiveTab] = useState(packageData[0].id);
 
+  useScrollReveal(activeTab);
+
   const handleTabClick = (pkgId: string) => {
     setActiveTab(pkgId);
     if (window.innerWidth < 1024) {
@@ -186,8 +189,8 @@ function PackagesPage() {
                 {activeData.routes.map((route, idx) => (
                   <div 
                     key={idx} 
-                    className="group flex items-start gap-3 p-4 rounded-2xl bg-background border border-border hover:border-accent/40 hover:shadow-sm transition-all cursor-default"
-                    style={{ animationDelay: `${idx * 20}ms` }}
+                    className="reveal-item card-lift group flex items-start gap-3 p-4 rounded-2xl bg-background border border-border hover:border-accent/40 hover:shadow-sm cursor-default"
+                    style={{ "--reveal-delay": `${Math.min(idx, 12) * 35}ms` } as CSSProperties}
                   >
                     <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" />
                     <p className="text-foreground group-hover:text-accent transition-colors font-medium">
