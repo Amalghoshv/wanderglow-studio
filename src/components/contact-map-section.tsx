@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { MapPin, Phone, ArrowRight, User, Mail, Plane, Map } from "lucide-react";
+import { MapPin, Phone, ArrowRight, User, Mail, Plane, Map, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 const WHATSAPP_NUMBER = "919207411510"; // country code + number, no +
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Packlogue+Holidays+Avenue+Plaza+Mannarkkad+Palakkad+678582";
 
 // We store the data here so the dropdown can be populated dynamically
 const packageData = [
@@ -114,7 +116,7 @@ export function ContactMapSection() {
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8 grid lg:grid-cols-2 gap-16 lg:gap-32 items-center">
         {/* Left intro */}
-        <div className="text-white max-w-xl">
+        <div className="text-white max-w-xl reveal-left">
           <p className="text-accent-glow font-semibold tracking-widest text-xs uppercase mb-3">Get in touch</p>
           <h2 className="font-display text-4xl sm:text-5xl mb-5 leading-tight">
             Find us in Mannarkkad — <span className="italic text-accent-glow">reach us anywhere</span>.
@@ -130,7 +132,17 @@ export function ContactMapSection() {
               </div>
               <div>
                 <div className="text-xs text-white/60 uppercase tracking-wider">Visit</div>
-                Avenue Plaza, Near MES Kalladi College, Mannarkkad
+                <address className="not-italic">
+                  Avenue Plaza, Near MES Kalladi College, Mannarkkad, Palakkad, Kerala 678582, India
+                </address>
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-accent-glow hover:underline mt-1"
+                >
+                  Open in Google Maps <ExternalLink size={12} />
+                </a>
               </div>
             </li>
             <li className="flex gap-3 items-start">
@@ -143,11 +155,20 @@ export function ContactMapSection() {
                 <a href="tel:+919207411520" className="hover:text-accent-glow block">+91 92074 11520</a>
               </div>
             </li>
+            <li className="flex gap-3 items-start">
+              <div className="w-10 h-10 rounded-lg bg-white/15 backdrop-blur-md flex items-center justify-center shrink-0">
+                <Mail size={18} />
+              </div>
+              <div>
+                <div className="text-xs text-white/60 uppercase tracking-wider">Email</div>
+                <a href="mailto:packlogue@gmail.com" className="hover:text-accent-glow block">packlogue@gmail.com</a>
+              </div>
+            </li>
           </ul>
         </div>
 
         {/* Form card */}
-        <div className="bg-card/95 backdrop-blur-xl border border-white/30 rounded-3xl p-8 sm:p-10 shadow-glow relative overflow-hidden group">
+        <div className="bg-card/95 backdrop-blur-xl border border-white/30 rounded-3xl p-8 sm:p-10 shadow-glow relative overflow-hidden group reveal-right">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-brand" />
           
           <div className="mb-8">
@@ -248,7 +269,7 @@ export function ContactMapSection() {
               type="submit"
               size="xl"
               disabled={loading}
-              className="w-full bg-gradient-brand text-white shadow-glow transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] font-bold text-lg h-14 rounded-xl mt-2"
+              className="btn-shine w-full bg-gradient-brand text-white shadow-glow transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] font-bold text-lg h-14 rounded-xl mt-2"
             >
               {loading ? (
                 <div className="flex items-center gap-3">

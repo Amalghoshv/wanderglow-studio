@@ -21,10 +21,16 @@ export function SiteNav() {
   const hasHeroImage = pathname !== "/packages-overview";
   
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -54,6 +60,11 @@ export function SiteNav() {
           : "bg-transparent py-2 sm:py-4",
       )}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-[2px] bg-gradient-brand transition-[width] duration-150 ease-out"
+        style={{ width: `${scrollProgress}%` }}
+      />
       <div className="mx-auto max-w-7xl px-6 lg:px-8 flex items-center justify-between h-14 sm:h-20">
         <Link to="/" className="flex items-center gap-1 group transition-smooth">
           {/* Desktop Logo */}
@@ -61,16 +72,16 @@ export function SiteNav() {
             src={useWhiteText ? logo : logo2} 
             alt="Packlogue Holidays Logo" 
             className="h-40 w-auto group-hover:scale-105 transition-smooth hidden lg:block" 
-            width={620} 
-            height={160} 
+            width={452} 
+            height={320} 
           />
           {/* Mobile Logo Mark */}
           <img 
             src={logoMark} 
             alt="Packlogue Holidays Mark" 
             className="h-10 w-auto group-hover:scale-105 transition-smooth lg:hidden" 
-            width={80} 
-            height={80} 
+            width={160} 
+            height={113} 
           />
         </Link>
         
@@ -155,8 +166,22 @@ export function SiteNav() {
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none translate-x-full"
         )}
       >
-        {/* Close button inside the overlay — always visible */}
-        <div className="absolute top-4 right-4 z-50">
+        {/* Top row inside the overlay — logo and close button */}
+        <div className="absolute top-0 inset-x-0 z-50 flex items-center justify-between px-6 py-3">
+          <Link
+            to="/"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2"
+            aria-label="Packlogue Holidays Home"
+          >
+            <img
+              src={logoMark}
+              alt="Packlogue Holidays"
+              className="h-10 w-auto"
+              width={160}
+              height={113}
+            />
+          </Link>
           <button
             onClick={() => setOpen(false)}
             aria-label="Close menu"

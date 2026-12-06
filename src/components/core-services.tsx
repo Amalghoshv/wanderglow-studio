@@ -1,5 +1,7 @@
-import { 
-  GraduationCap, Factory, Briefcase, Users, Map, Globe, Heart, 
+import type { CSSProperties } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  GraduationCap, Factory, Briefcase, Users, Map, Globe, Heart,
   Landmark, Mountain, Ship, Sparkles, Hotel, Plane, ShieldCheck, Car, ArrowRight
 } from "lucide-react";
 
@@ -34,7 +36,7 @@ export function CoreServices() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 sm:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 sm:mb-16 reveal-item">
           <div className="max-w-2xl">
             <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Our Expertise</p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-foreground">
@@ -50,14 +52,15 @@ export function CoreServices() {
         <div className="mb-24">
           <h3 className="text-xl sm:text-2xl font-display text-foreground mb-8 flex items-center gap-4">
             <span className="w-10 h-px bg-accent/40 block"></span>
-            Travel Assistance & Bookings
+            Travel Assistance &amp; Bookings
           </h3>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {travelAssistance.map((s, i) => (
               <div
                 key={s.title}
-                className={`group relative p-8 rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 flex flex-col ${
+                style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}
+                className={`reveal-item card-lift group relative p-8 rounded-3xl overflow-hidden flex flex-col ${
                   i === 1 
                     ? "bg-gradient-brand text-white shadow-glow hover:shadow-glow-lg" 
                     : "bg-card shadow-soft border border-border hover:border-accent/40 hover:shadow-card"
@@ -95,25 +98,31 @@ export function CoreServices() {
             Tour Categories
           </h3>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
-            {tourCategories.map((s) => (
-              <div
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
+            {tourCategories.map((s, i) => (
+              <li
                 key={s.title}
-                className="group flex items-center gap-5 p-4 rounded-2xl hover:bg-card hover:shadow-soft transition-all duration-300 border border-transparent hover:border-border/60 cursor-pointer"
+                style={{ "--reveal-delay": `${i * 45}ms` } as CSSProperties}
+                className="reveal-item"
               >
-                <div className="w-14 h-14 rounded-full bg-muted/50 text-muted-foreground group-hover:bg-gradient-brand group-hover:text-white group-hover:shadow-glow flex items-center justify-center shrink-0 transition-all duration-500">
-                  <s.icon size={22} strokeWidth={1.5} />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-foreground text-base mb-1 group-hover:text-accent transition-colors">{s.title}</h4>
-                  <p className="text-xs text-muted-foreground line-clamp-1">{s.desc}</p>
-                </div>
-                <div className="opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-500 text-accent">
-                  <ArrowRight size={18} />
-                </div>
-              </div>
+                <Link
+                  to="/packages-overview"
+                  className="group flex items-center gap-5 p-4 rounded-2xl hover:bg-card hover:shadow-soft hover:translate-x-1 transition-all duration-300 border border-transparent hover:border-border/60"
+                >
+                  <div className="w-14 h-14 rounded-full bg-muted/50 text-muted-foreground group-hover:bg-gradient-brand group-hover:text-white group-hover:shadow-glow flex items-center justify-center shrink-0 transition-all duration-500">
+                    <s.icon size={22} strokeWidth={1.5} />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-semibold text-foreground text-base mb-1 group-hover:text-accent transition-colors">{s.title}</h4>
+                    <p className="text-xs text-muted-foreground line-clamp-1">{s.desc}</p>
+                  </div>
+                  <div className="opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-500 text-accent">
+                    <ArrowRight size={18} />
+                  </div>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
         
       </div>

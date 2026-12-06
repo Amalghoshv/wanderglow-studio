@@ -13,16 +13,6 @@ export function MottoBanner() {
           </div>
         ))}
       </div>
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .style-marquee {
-          animation: marquee 40s linear infinite;
-          width: max-content;
-        }
-      `}} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Map, Users, Tag, PhoneCall, ShieldCheck, Globe } from "lucide-react";
 
 const reasons = [
@@ -41,7 +42,7 @@ export function WhyChooseUs() {
       <div className="absolute -left-40 top-40 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px]" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-16 reveal-item">
           <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Our Promise</p>
           <h2 className="font-display text-4xl sm:text-5xl text-foreground mb-6">
             Why Choose <span className="text-gradient-brand">Packlogue</span>?
@@ -55,8 +56,8 @@ export function WhyChooseUs() {
           {reasons.map((r, i) => (
             <div
               key={r.title}
-              className={`group relative p-8 rounded-3xl bg-card border border-border hover:border-accent/40 shadow-soft hover:shadow-card transition-all duration-300 overflow-hidden flex flex-col justify-between`}
-              style={{ animationDelay: `${i * 100}ms` }}
+              className="reveal-item card-lift group relative p-8 rounded-3xl bg-card border border-border hover:border-accent/40 shadow-soft hover:shadow-card overflow-hidden flex flex-col justify-between"
+              style={{ "--reveal-delay": `${i * 75}ms` } as CSSProperties}
             >
               <div className="absolute -right-12 -top-12 w-32 h-32 bg-gradient-brand opacity-0 group-hover:opacity-10 rounded-full blur-2xl transition-opacity duration-500" />
               

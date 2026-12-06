@@ -1,14 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Star, Users, Award, Compass, Plane, Hotel, Car, UserCheck, Train } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ContactMapSection } from "@/components/contact-map-section";
 import { InternationalTrips } from "@/components/international-trips";
 import { CoreServices } from "@/components/core-services";
 import { CompanyOverview } from "@/components/company-overview";
 import { WhyChooseUs } from "@/components/why-choose-us";
 import { TourPackages } from "@/components/tour-packages";
+import { FaqSection } from "@/components/faq-section";
 import heroImg from "@/assets/hero-kerala.jpg";
+import heroImg640 from "@/assets/hero-kerala-640.jpg";
 import tajImg from "@/assets/dest-taj.jpg";
 import himalayaImg from "@/assets/dest-himalayas.jpg";
 import maldivesImg from "@/assets/dest-maldives.jpg";
@@ -20,58 +23,39 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Packlogue Holidays — Handcrafted Tour Packages from Kerala" },
-      { name: "description", content: "Explore the best tour packages, vehicle hire, and hotel bookings with Packlogue Holidays. Your premier travel partner in Mannarkkad, Kerala for domestic and international trips." },
-      { property: "og:title", content: "Packlogue Holidays — Handcrafted Tour Packages" },
-      { property: "og:description", content: "Discover curated travel experiences with our expert team. From Kerala to the Maldives, we handle every detail of your journey." },
-      { property: "og:image", content: heroImg },
-      { name: "twitter:image", content: heroImg },
+      { title: "Packlogue Holidays — Tour Packages in Kerala & Palakkad" },
+      {
+        name: "description",
+        content:
+          "Packlogue Holidays in Mannarkkad, Kerala offers handcrafted domestic & international tour packages, luxury vehicle hire, hotel bookings, and local guides.",
+      },
+      { property: "og:title", content: "Packlogue Holidays — Kerala & International Tour Packages" },
+      {
+        property: "og:description",
+        content:
+          "Handcrafted Kerala, domestic & international tours, luxury vehicle hire, and handpicked stays from Mannarkkad, Palakkad.",
+      },
     ],
   }),
 });
 
 const destinations = [
-  { name: "Kerala", tag: "Backwaters", img: heroImg, price: "₹12,999" },
-  { name: "Agra", tag: "Heritage", img: tajImg, price: "₹9,499" },
-  { name: "Manali", tag: "Mountains", img: himalayaImg, price: "₹15,799" },
-  { name: "Maldives", tag: "Island", img: maldivesImg, price: "₹54,999" },
-  { name: "Dubai", tag: "City Break", img: dubaiImg, price: "₹39,999" },
-  { name: "Goa", tag: "Beaches", img: goaImg, price: "₹8,999" },
-];
-
-const services = [
-  { icon: Compass, title: "Tour Packages", desc: "Domestic & international curated journeys." },
-  { icon: Car, title: "Vehicle Hiring", desc: "Premium fleet for comfortable travel." },
-  { icon: Hotel, title: "Hotel & Resort", desc: "Handpicked stays for every budget." },
-  { icon: Plane, title: "Flight Booking", desc: "Best fares across global airlines." },
-  { icon: Train, title: "Train Booking", desc: "Effortless rail reservations." },
-  { icon: UserCheck, title: "Tour Guides", desc: "Local experts for authentic insights." },
+  { name: "Kerala", tag: "Backwaters", img: heroImg640, price: "₹12,999", width: 640, height: 427 },
+  { name: "Agra", tag: "Heritage", img: tajImg, price: "₹9,499", width: 512, height: 640 },
+  { name: "Manali", tag: "Mountains", img: himalayaImg, price: "₹15,799", width: 512, height: 640 },
+  { name: "Maldives", tag: "Island", img: maldivesImg, price: "₹54,999", width: 512, height: 640 },
+  { name: "Dubai", tag: "City Break", img: dubaiImg, price: "₹39,999", width: 512, height: 640 },
+  { name: "Goa", tag: "Beaches", img: goaImg, price: "₹8,999", width: 512, height: 640 },
 ];
 
 export function Index() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    const revealElements = document.querySelectorAll(".reveal");
-    revealElements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+  useScrollReveal(pathname);
 
   useEffect(() => {
     const targetId = pathname.slice(1);
-    
+
     if (targetId) {
       const scrollTimer = setTimeout(() => {
         const element = document.getElementById(targetId);
@@ -91,10 +75,14 @@ export function Index() {
       <section className="relative min-h-screen flex items-center overflow-hidden">
         <img
           src={heroImg}
+          srcSet={`${heroImg640} 640w, ${heroImg} 1400w`}
+          sizes="100vw"
           alt="Kerala backwaters at golden hour"
-          className="absolute inset-0 w-full h-full object-cover"
-          width={1920}
-          height={1280}
+          className="absolute inset-0 w-full h-full object-cover animate-hero-breathe"
+          width={1400}
+          height={933}
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/85 via-primary/60 to-accent/40" />
         <div className="absolute inset-0 bg-gradient-mesh opacity-60" />
@@ -112,7 +100,7 @@ export function Index() {
               Packlogue Holidays curates immersive journeys — from the misty Kerala backwaters to global wonders. Experience the best tour packages from the most trusted travel agency in Palakkad.
             </p>
             <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-              <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
+              <Button asChild variant="hero" size="xl" className="w-full sm:w-auto btn-shine">
                 <Link to="/destinations">
                   Explore Destinations <ArrowRight className="ml-1" />
                 </Link>
@@ -121,7 +109,7 @@ export function Index() {
                 <Link to="/contact">Request a Custom Tour</Link>
               </Button>
             </div>
- 
+
             <div className="mt-12 sm:mt-14 grid grid-cols-3 gap-4 sm:gap-6 max-w-xl mx-auto lg:mx-0">
               {[
                 { v: "5K+", l: "Happy Travellers" },
@@ -140,10 +128,10 @@ export function Index() {
             <div className="relative animate-float-slow">
               <div className="absolute -inset-4 bg-gradient-brand rounded-3xl blur-2xl opacity-40" />
               <div className="relative grid grid-cols-2 gap-4">
-                <img src={maldivesImg} alt="Luxury beach villa in Maldives" loading="lazy" className="rounded-2xl shadow-glow object-cover h-56 w-full" width={400} height={500} />
-                <img src={santoriniImg} alt="Iconic blue domed church in Santorini, Greece" loading="lazy" className="rounded-2xl shadow-glow object-cover h-56 w-full mt-12" width={400} height={500} />
-                <img src={himalayaImg} alt="Snow-capped mountain peaks of the Himalayas" loading="lazy" className="rounded-2xl shadow-glow object-cover h-56 w-full -mt-8" width={400} height={500} />
-                <img src={tajImg} alt="The magnificent Taj Mahal in Agra, India" loading="lazy" className="rounded-2xl shadow-glow object-cover h-56 w-full mt-4" width={400} height={500} />
+                <img src={maldivesImg} alt="Luxury beach villa in Maldives" decoding="async" className="rounded-2xl shadow-glow object-cover h-56 w-full" width={512} height={640} />
+                <img src={santoriniImg} alt="Iconic blue domed church in Santorini, Greece" decoding="async" className="rounded-2xl shadow-glow object-cover h-56 w-full mt-12" width={512} height={640} />
+                <img src={himalayaImg} alt="Snow-capped mountain peaks of the Himalayas" decoding="async" className="rounded-2xl shadow-glow object-cover h-56 w-full -mt-8" width={512} height={640} />
+                <img src={tajImg} alt="The magnificent Taj Mahal in Agra, India" decoding="async" className="rounded-2xl shadow-glow object-cover h-56 w-full mt-4" width={512} height={640} />
               </div>
             </div>
           </div>
@@ -159,7 +147,7 @@ export function Index() {
       <section id="destinations" className="py-12 sm:py-24 bg-gradient-soft relative overflow-hidden reveal">
         <div className="absolute inset-0 bg-gradient-mesh opacity-40" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-item">
             <div>
               <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Popular places</p>
               <h2 className="font-display text-4xl sm:text-5xl text-foreground max-w-xl">
@@ -172,18 +160,20 @@ export function Index() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {destinations.map((d) => (
+            {destinations.map((d, i) => (
               <div
                 key={d.name}
-                className="group relative rounded-2xl overflow-hidden shadow-card hover:shadow-glow transition-smooth aspect-[4/5]"
+                style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}
+                className="reveal-item card-lift group relative rounded-2xl overflow-hidden shadow-card hover:shadow-glow aspect-[4/5]"
               >
                 <img
                   src={d.img}
                   alt={`Explore our ${d.name} tour package - ${d.tag}`}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-smooth duration-700"
-                  width={1024}
-                  height={1280}
+                  width={d.width}
+                  height={d.height}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent" />
                 <div className="absolute inset-0 p-6 flex flex-col justify-between text-white">
@@ -216,6 +206,7 @@ export function Index() {
 
       <TourPackages />
       <InternationalTrips />
+      <FaqSection />
 
       <ContactMapSection />
     </>

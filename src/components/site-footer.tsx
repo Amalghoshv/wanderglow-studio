@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, Phone, Globe, Facebook, Instagram, Mail, ArrowUpRight } from "lucide-react";
-import logo from "@/assets/logo png-04.png";
+import { MapPin, Phone, Globe, Facebook, Instagram, Mail, ArrowUpRight, ExternalLink } from "lucide-react";
+import logo from "@/assets/logo-footer.png";
+
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Packlogue+Holidays+Avenue+Plaza+Mannarkkad+Palakkad+678582";
 
 export function SiteFooter() {
   return (
@@ -23,8 +26,8 @@ export function SiteFooter() {
                   src={logo}
                   alt="Packlogue Holidays"
                   className="h-14 w-auto"
-                  width={432}
-                  height={96}
+                  width={160}
+                  height={113}
                 />
               </div>
               <div className="min-w-0">
@@ -32,19 +35,19 @@ export function SiteFooter() {
                   Packlogue<br />Holidays
                 </p>
                 <p className="text-[10px] tracking-widest uppercase text-accent mt-0.5 font-medium">
-                  Travel & Tours
+                  Travel &amp; Tours
                 </p>
               </div>
             </div>
 
             <p className="text-xs text-white/55 leading-relaxed max-w-[200px]">
-              Crafting unforgettable journeys. Your trusted travel partner.
+              Crafting unforgettable journeys from Mannarkkad, Palakkad. Your trusted travel partner in Kerala.
             </p>
 
             <div className="flex gap-2">
               {[
                 { icon: Facebook, href: "https://www.facebook.com/share/1MzpQ2Jy5Q/?mibextid=wwXIfr", label: "Facebook" },
-                { icon: Instagram, href: "https://www.instagram.com/packlogue_holidays?igsh=bm16eTJkbnR3bmJk&utm_source=qr", label: "Instagram" },
+                { icon: Instagram, href: "https://www.instagram.com/packlogue_holidays", label: "Instagram" },
                 { icon: Mail, href: "mailto:packlogue@gmail.com", label: "Email" },
               ].map((s) => (
                 <a
@@ -63,14 +66,16 @@ export function SiteFooter() {
 
           {/* Col 2 — Explore */}
           <div className="lg:pl-2">
-            <h4 className="text-[10px] font-semibold tracking-widest uppercase text-accent mb-4">Explore</h4>
+            <h2 className="text-[10px] font-semibold tracking-widest uppercase text-accent mb-4 font-sans">Explore</h2>
             <ul className="space-y-2">
               {[
                 { label: "Home", to: "/" },
                 { label: "Destinations", to: "/destinations" },
+                { label: "Tour Packages", to: "/packages-overview" },
                 { label: "Services", to: "/services" },
                 { label: "About Us", to: "/about" },
                 { label: "Contact", to: "/contact" },
+                { label: "Privacy Policy", to: "/privacy-policy" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link
@@ -87,9 +92,15 @@ export function SiteFooter() {
 
           {/* Col 3 — Services */}
           <div>
-            <h4 className="text-[10px] font-semibold tracking-widest uppercase text-accent mb-4">Services</h4>
+            <h2 className="text-[10px] font-semibold tracking-widest uppercase text-accent mb-4 font-sans">Services</h2>
             <ul className="space-y-2.5">
-              {["Tour Packages", "Vehicle Hiring", "Hotel & Resort Booking", "Flight & Train Booking", "Tour Guides"].map((s) => (
+              {[
+                "Tour Packages",
+                "Vehicle Hiring",
+                "Hotel & Resort Booking",
+                "Flight & Train Booking",
+                "Tour Guides",
+              ].map((s) => (
                 <li key={s} className="flex items-center gap-2 text-sm text-white/55">
                   <span className="w-1 h-1 rounded-full bg-accent/60 shrink-0" />
                   {s}
@@ -100,15 +111,25 @@ export function SiteFooter() {
 
           {/* Col 4 — Contact */}
           <div className="lg:col-span-2">
-            <h4 className="text-[10px] font-semibold tracking-widest uppercase text-accent mb-4">Get in Touch</h4>
+            <h2 className="text-[10px] font-semibold tracking-widest uppercase text-accent mb-4 font-sans">Get in Touch</h2>
             <ul className="space-y-3">
-              <li className="flex gap-2.5">
+              <li className="flex gap-2.5 items-start">
                 <span className="mt-0.5 w-6 h-6 rounded-lg bg-accent/15 flex items-center justify-center shrink-0">
                   <MapPin size={13} className="text-accent" />
                 </span>
-                <span className="text-sm text-white/55 leading-relaxed">
-                  Avenue Plaza, Near MES Kalladi College, Mannarkkad
-                </span>
+                <div>
+                  <address className="not-italic text-sm text-white/55 leading-relaxed">
+                    Avenue Plaza, Near MES Kalladi College, Mannarkkad, Palakkad, Kerala 678582, India
+                  </address>
+                  <a
+                    href={GOOGLE_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-glow mt-1 transition-colors"
+                  >
+                    View on Google Maps <ExternalLink size={11} />
+                  </a>
+                </div>
               </li>
               {[
                 { href: "tel:+919207411510", label: "+91 92074 11510" },
@@ -125,17 +146,27 @@ export function SiteFooter() {
               ))}
               <li className="flex gap-2.5 items-center">
                 <span className="w-6 h-6 rounded-lg bg-accent/15 flex items-center justify-center shrink-0">
+                  <Mail size={13} className="text-accent" />
+                </span>
+                <a href="mailto:packlogue@gmail.com" className="text-sm text-white/55 hover:text-white transition-colors">
+                  packlogue@gmail.com
+                </a>
+              </li>
+              <li className="flex gap-2.5 items-center">
+                <span className="w-6 h-6 rounded-lg bg-accent/15 flex items-center justify-center shrink-0">
                   <Globe size={13} className="text-accent" />
                 </span>
-                <span className="text-sm text-white/55">www.packlogue.com</span>
+                <a href="https://www.packlogue.com/" className="text-sm text-white/55 hover:text-white transition-colors">
+                  www.packlogue.com
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-5 border-t border-white/8 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/35">
-          <p>© {new Date().getFullYear()} Packlogue Holidays. All rights reserved.</p>
+        <div className="mt-12 pt-5 border-t border-white/8 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/45">
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Packlogue Holidays. All rights reserved.</p>
           <p>Designed for wanderers, by wanderers.</p>
         </div>
       </div>

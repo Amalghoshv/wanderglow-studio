@@ -1,1 +1,8 @@
-/*    /index.html   200
+/about             /about/index.html             200
+/services          /services/index.html          200
+/destinations      /destinations/index.html      200
+/packages          /packages/index.html          200
+/packages-overview /packages-overview/index.html 200
+/contact           /contact/index.html           200
+/privacy-policy    /privacy-policy/index.html    200
+/*                 /404.html                     404
