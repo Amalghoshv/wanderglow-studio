@@ -109,10 +109,10 @@ export function Index() {
               Trusted by 5,000+ happy travellers
             </div>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.1] mb-6 text-balance">
-              <span className="italic text-accent-glow">Handcrafted Tour Packages</span> from Kerala &amp; Beyond.
+            <span className="italic text-accent-glow">Unveil the world's</span> hidden gems.
             </h1>
             <p className="text-base sm:text-xl text-white/85 max-w-2xl mb-8 sm:mb-10 leading-relaxed mx-auto lg:mx-0">
-              Packlogue Holidays curates immersive journeys — from the misty Kerala backwaters to global wonders. Experience the best tour packages, vehicle hire, and hotel stays from the trusted travel agency in Mannarkkad, Palakkad.
+              Packlogue Holidays curates immersive journeys — from the misty Kerala backwaters to global wonders. Experience the best tour packages from the most trusted travel agency in Palakkad.
             </p>
             <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
               <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
