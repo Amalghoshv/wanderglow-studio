@@ -61,16 +61,16 @@ export function SiteNav() {
             src={useWhiteText ? logo : logo2} 
             alt="Packlogue Holidays Logo" 
             className="h-40 w-auto group-hover:scale-105 transition-smooth hidden lg:block" 
-            width={620} 
-            height={160} 
+            width={452} 
+            height={320} 
           />
           {/* Mobile Logo Mark */}
           <img 
             src={logoMark} 
             alt="Packlogue Holidays Mark" 
             className="h-10 w-auto group-hover:scale-105 transition-smooth lg:hidden" 
-            width={80} 
-            height={80} 
+            width={160} 
+            height={113} 
           />
         </Link>
         

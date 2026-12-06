@@ -2,28 +2,26 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Plane, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import baliImg from "@/assets/bali_temple_1779475272545.png";
-import japanImg from "@/assets/japan_cherry_1779475287338.png";
-import singaporeImg from "@/assets/singapore_city_1779475303037.png";
-import thailandImg from "@/assets/thailand_beach_1779475320065.png";
-import dubaiImg from "@/assets/dubai_skyline_1779475337956.png";
-import greeceImg from "@/assets/europe_street_1779475354860.png";
+import baliImg from "@/assets/bali_temple_1779475272545.jpg";
+import japanImg from "@/assets/japan_cherry_1779475287338.jpg";
+import singaporeImg from "@/assets/singapore_city_1779475303037.jpg";
+import thailandImg from "@/assets/thailand_beach_1779475320065.jpg";
+import dubaiImg from "@/assets/dubai_skyline_1779475337956.jpg";
+import greeceImg from "@/assets/europe_street_1779475354860.jpg";
 import maldivesImg from "@/assets/dest-maldives.jpg";
 import himalayasImg from "@/assets/dest-himalayas.jpg";
-import tajImg from "@/assets/dest-taj.jpg";
-import heroImg from "@/assets/hero-kerala.jpg";
 
-import egyptImg from "@/assets/dest-egypt.png";
-import cambodiaImg from "@/assets/dest-cambodia.png";
-import vietnamImg from "@/assets/dest-vietnam.png";
-import malaysiaImg from "@/assets/dest-malaysia.png";
-import srilankaImg from "@/assets/dest-srilanka.png";
+import egyptImg from "@/assets/dest-egypt.jpg";
+import cambodiaImg from "@/assets/dest-cambodia.jpg";
+import vietnamImg from "@/assets/dest-vietnam.jpg";
+import malaysiaImg from "@/assets/dest-malaysia.jpg";
+import srilankaImg from "@/assets/dest-srilanka.jpg";
 
-import laosImg from "@/assets/dest-laos.png";
-import uzbekistanImg from "@/assets/dest-uzbekistan.png";
-import armeniaImg from "@/assets/dest-armenia.png";
-import mauritiusImg from "@/assets/dest-mauritius.png";
-import georgiaImg from "@/assets/dest-georgia.png";
+import laosImg from "@/assets/dest-laos.jpg";
+import uzbekistanImg from "@/assets/dest-uzbekistan.jpg";
+import armeniaImg from "@/assets/dest-armenia.jpg";
+import mauritiusImg from "@/assets/dest-mauritius.jpg";
+import georgiaImg from "@/assets/dest-georgia.jpg";
 
 const destinations = [
   { name: "Bali", region: "Southeast Asia", img: baliImg, featured: true },
@@ -76,12 +74,15 @@ export function InternationalTrips() {
           {destinations.map((d) => (
             <div 
               key={d.name} 
-              className={`shrink-0 snap-start relative rounded-2xl overflow-hidden group shadow-soft hover:shadow-card transition-all duration-500 w-[260px] sm:w-[320px] aspect-[4/5]`}
+              className="shrink-0 snap-start relative rounded-2xl overflow-hidden group shadow-soft hover:shadow-card transition-all duration-500 w-[260px] sm:w-[320px] aspect-[4/5]"
             >
               <img
                 src={d.img}
-                alt={`Tour package for ${d.name}`}
+                alt={`International tour package for ${d.name}, ${d.region}`}
                 loading="lazy"
+                decoding="async"
+                width={520}
+                height={520}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/90 group-hover:to-black/80 transition-colors" />
@@ -93,9 +94,12 @@ export function InternationalTrips() {
                 <h3 className="font-display text-2xl sm:text-3xl font-medium mb-1 drop-shadow-md">{d.name}</h3>
                 
                 <div className="overflow-hidden h-0 group-hover:h-8 transition-all duration-300 opacity-0 group-hover:opacity-100 mt-2">
-                  <span className="text-sm font-medium text-white/90 border-b border-white/40 hover:border-accent hover:text-accent-glow transition-smooth pb-0.5 inline-flex items-center gap-1 cursor-pointer">
+                  <Link
+                    to="/contact"
+                    className="text-sm font-medium text-white/90 border-b border-white/40 hover:border-accent hover:text-accent-glow transition-smooth pb-0.5 inline-flex items-center gap-1"
+                  >
                     View itineraries <ArrowRight size={14} />
-                  </span>
+                  </Link>
                 </div>
               </div>
               
@@ -108,22 +112,6 @@ export function InternationalTrips() {
           ))}
         </div>
       </div>
-      <style dangerouslySetInnerHTML={{__html:`
-        .style-scroll::-webkit-scrollbar {
-          height: 8px;
-        }
-        .style-scroll::-webkit-scrollbar-track {
-          background: rgba(0,0,0,0.05);
-          border-radius: 4px;
-        }
-        .style-scroll::-webkit-scrollbar-thumb {
-          background: rgba(var(--accent), 0.5);
-          border-radius: 4px;
-        }
-        .style-scroll::-webkit-scrollbar-thumb:hover {
-          background: rgba(var(--accent), 0.8);
-        }
-      `}} />
     </section>
   );
 }

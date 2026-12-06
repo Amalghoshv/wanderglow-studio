@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { MapPin, Phone, ArrowRight, User, Mail, Plane, Map } from "lucide-react";
+import { MapPin, Phone, ArrowRight, User, Mail, Plane, Map, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 const WHATSAPP_NUMBER = "919207411510"; // country code + number, no +
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Packlogue+Holidays+Avenue+Plaza+Mannarkkad+Palakkad+678582";
 
 // We store the data here so the dropdown can be populated dynamically
 const packageData = [
@@ -130,7 +132,17 @@ export function ContactMapSection() {
               </div>
               <div>
                 <div className="text-xs text-white/60 uppercase tracking-wider">Visit</div>
-                Avenue Plaza, Near MES Kalladi College, Mannarkkad
+                <address className="not-italic">
+                  Avenue Plaza, Near MES Kalladi College, Mannarkkad, Palakkad, Kerala 678582, India
+                </address>
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-accent-glow hover:underline mt-1"
+                >
+                  Open in Google Maps <ExternalLink size={12} />
+                </a>
               </div>
             </li>
             <li className="flex gap-3 items-start">
@@ -141,6 +153,15 @@ export function ContactMapSection() {
                 <div className="text-xs text-white/60 uppercase tracking-wider">Call</div>
                 <a href="tel:+919207411510" className="hover:text-accent-glow block">+91 92074 11510</a>
                 <a href="tel:+919207411520" className="hover:text-accent-glow block">+91 92074 11520</a>
+              </div>
+            </li>
+            <li className="flex gap-3 items-start">
+              <div className="w-10 h-10 rounded-lg bg-white/15 backdrop-blur-md flex items-center justify-center shrink-0">
+                <Mail size={18} />
+              </div>
+              <div>
+                <div className="text-xs text-white/60 uppercase tracking-wider">Email</div>
+                <a href="mailto:packlogue@gmail.com" className="hover:text-accent-glow block">packlogue@gmail.com</a>
               </div>
             </li>
           </ul>

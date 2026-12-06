@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PackagesOverviewRouteImport } from './routes/packages-overview'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as DestinationsRouteImport } from './routes/destinations'
@@ -20,6 +21,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackagesOverviewRoute = PackagesOverviewRouteImport.update({
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/destinations': typeof DestinationsRoute
   '/packages': typeof PackagesRoute
   '/packages-overview': typeof PackagesOverviewRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/destinations': typeof DestinationsRoute
   '/packages': typeof PackagesRoute
   '/packages-overview': typeof PackagesOverviewRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
 }
 export interface FileRoutesById {
@@ -79,14 +87,40 @@ export interface FileRoutesById {
   '/destinations': typeof DestinationsRoute
   '/packages': typeof PackagesRoute
   '/packages-overview': typeof PackagesOverviewRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/destinations' | '/packages' | '/packages-overview' | '/services'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/destinations'
+    | '/packages'
+    | '/packages-overview'
+    | '/privacy-policy'
+    | '/services'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/destinations' | '/packages' | '/packages-overview' | '/services'
-  id: '__root__' | '/' | '/about' | '/contact' | '/destinations' | '/packages' | '/packages-overview' | '/services'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/destinations'
+    | '/packages'
+    | '/packages-overview'
+    | '/privacy-policy'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/destinations'
+    | '/packages'
+    | '/packages-overview'
+    | '/privacy-policy'
+    | '/services'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -96,6 +130,7 @@ export interface RootRouteChildren {
   DestinationsRoute: typeof DestinationsRoute
   PackagesRoute: typeof PackagesRoute
   PackagesOverviewRoute: typeof PackagesOverviewRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ServicesRoute: typeof ServicesRoute
 }
 
@@ -106,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/packages-overview': {
@@ -160,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   DestinationsRoute: DestinationsRoute,
   PackagesRoute: PackagesRoute,
   PackagesOverviewRoute: PackagesOverviewRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ServicesRoute: ServicesRoute,
 }
 export const routeTree = rootRouteImport

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Train, Compass, ArrowRight, CheckCircle2, ChevronRight, CalendarDays, MapPin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
-import heroImg from "@/assets/hero-kerala.jpg";
+import heroImg from "@/assets/hero-kerala-640.jpg";
 import tajImg from "@/assets/dest-taj.jpg";
 import himalayaImg from "@/assets/dest-himalayas.jpg";
 import maldivesImg from "@/assets/dest-maldives.jpg";
@@ -11,8 +11,24 @@ import dubaiImg from "@/assets/dest-dubai.jpg";
 import goaImg from "@/assets/dest-goa.jpg";
 import santoriniImg from "@/assets/dest-santorini.jpg";
 
-export const Route = createFileRoute("/packages")({
+export const Route = createFileRoute("/packages-overview")({
   component: PackagesPage,
+  head: () => ({
+    meta: [
+      { title: "Domestic & Train Tour Packages | Packlogue Holidays" },
+      {
+        name: "description",
+        content:
+          "Explore 1 to 6 day Kerala, South India, and train tour packages from Packlogue Holidays. Tailored itineraries for families, students, corporates, and couples.",
+      },
+      { property: "og:title", content: "Domestic & Train Tour Packages | Packlogue Holidays" },
+      {
+        property: "og:description",
+        content:
+          "Explore 1 to 6 day Kerala, South India, and train tour packages from Packlogue Holidays. Tailored itineraries for families, students, corporates, and couples.",
+      },
+    ],
+  }),
 });
 
 const packageData = [
@@ -152,7 +168,7 @@ function PackagesPage() {
               
               <div className="w-full min-h-[14rem] sm:h-64 rounded-2xl overflow-hidden mb-8 relative shadow-inner flex flex-col justify-center p-5 sm:p-8">
                 <div className="absolute inset-0 -z-10">
-                  <img src={activeData.image} alt={activeData.title} className="w-full h-full object-cover animate-in zoom-in-105 duration-1000 ease-out fill-mode-both" />
+                  <img src={activeData.image} alt={activeData.title} decoding="async" width={640} height={427} className="w-full h-full object-cover animate-in zoom-in-105 duration-1000 ease-out fill-mode-both" />
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-background/60 to-transparent opacity-95" />
                 </div>
                 <div className="flex flex-row items-center gap-3 sm:gap-6 relative z-10">

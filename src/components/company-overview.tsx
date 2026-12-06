@@ -1,6 +1,6 @@
 import { Star, Award, Users, MapPin, Quote } from "lucide-react";
 import goaImg from "@/assets/dest-goa.jpg";
-import heroImg from "@/assets/hero-kerala.jpg";
+import heroThumbImg from "@/assets/hero-kerala-thumb.jpg";
 import munnarImg from "@/assets/dest-munnar.jpg";
 
 export function CompanyOverview() {
@@ -19,14 +19,20 @@ export function CompanyOverview() {
               <img 
                 src={goaImg} 
                 alt="Happy travellers enjoying a beach vacation" 
-                loading="lazy" 
+                loading="lazy"
+                decoding="async"
+                width={512}
+                height={640}
                 className="rounded-3xl shadow-glow w-full aspect-[4/5] object-cover" 
               />
               <div className="flex flex-col gap-4 pt-12">
                 <img 
-                  src={heroImg} 
-                  alt="Beautiful backwaters" 
-                  loading="lazy" 
+                  src={heroThumbImg} 
+                  alt="Beautiful Kerala backwaters" 
+                  loading="lazy"
+                  decoding="async"
+                  width={400}
+                  height={400}
                   className="rounded-3xl shadow-card w-full aspect-square object-cover" 
                 />
                 <div className="bg-gradient-brand rounded-3xl p-6 shadow-glow text-white flex flex-col justify-center items-start aspect-square relative overflow-hidden">
@@ -47,6 +53,9 @@ export function CompanyOverview() {
                   src={munnarImg}
                   alt="Lush green tea gardens of Munnar"
                   loading="lazy"
+                  decoding="async"
+                  width={400}
+                  height={400}
                   className="w-32 h-32 sm:w-64 sm:h-64 rounded-2xl sm:rounded-3xl shadow-glow object-cover border-4 sm:border-[8px] border-background"
                 />
                 
@@ -58,7 +67,7 @@ export function CompanyOverview() {
                   <p className="text-[10px] sm:text-base text-foreground font-medium leading-tight sm:leading-snug">
                     "Best trip we've ever had — every detail was handled perfectly."
                   </p>
-                  <p className="text-[9px] sm:text-xs text-muted-foreground mt-1 sm:mt-2">— Anita & Raj</p>
+                  <p className="text-[9px] sm:text-xs text-muted-foreground mt-1 sm:mt-2">— Anita &amp; Raj</p>
                 </div>
               </div>
             </div>
@@ -68,35 +77,35 @@ export function CompanyOverview() {
           <div className="relative z-10 lg:pl-6">
             <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Company Overview</p>
             <h2 className="font-display text-4xl sm:text-5xl text-foreground mb-6 leading-tight">
-              Your <span className="text-gradient-brand">Trusted</span> Travel Partner.
+              Your <span className="text-gradient-brand">Trusted</span> Travel Partner in Kerala.
             </h2>
             
             <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-              Packlogue Holidays is positioned as a "Trusted Travel Partner," dedicated to crafting personalized and seamless travel experiences for individuals, families, groups, and corporate clients. 
+              Based in Mannarkkad, Palakkad, Packlogue Holidays is a trusted travel agency dedicated to crafting personalized and seamless tour experiences for individuals, families, college groups, and corporate teams across Kerala and India.
             </p>
             
             <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
-              From domestic getaways to international adventures, we provide <span className="text-foreground font-medium">end-to-end travel solutions</span> including customized tour packages, accommodation, transportation, and booking assistance.
+              From quick South India weekend escapes to international adventures, we provide <span className="text-foreground font-medium">end-to-end travel solutions</span> including customized tour packages, luxury vehicle hire, hotel reservations, and ticket booking assistance.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {[
                 { icon: Award, title: "Personalized Experiences", desc: "Tailored for families & corporates." },
                 { icon: MapPin, title: "End-to-End Solutions", desc: "From tickets to accommodations." },
                 { icon: Users, title: "Seamless Journeys", desc: "We manage every single detail." },
                 { icon: Star, title: "Trusted Partner", desc: "Unwavering commitment to quality." },
               ].map((f) => (
-                <div key={f.title} className="flex gap-4 items-start">
+                <li key={f.title} className="flex gap-4 items-start">
                   <div className="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center shrink-0">
                     <f.icon size={22} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground text-base mb-1">{f.title}</h4>
+                    <h3 className="font-semibold text-foreground text-base mb-1">{f.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
         </div>

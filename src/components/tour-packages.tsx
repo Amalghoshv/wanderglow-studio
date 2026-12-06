@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Clock, Train, ArrowRight, CalendarDays, MapPin } from "lucide-react";
+import { Clock, Train, ArrowRight, CalendarDays, MapPin, CheckCircle2 } from "lucide-react";
 
 const categories = [
   { title: "One Day Packages", desc: "Quick getaways to Alappuzha, Munnar, Wayanad, Ooty, and more.", icon: Clock },
@@ -9,6 +9,22 @@ const categories = [
   { title: "Five Days Packages", desc: "Extensive regional tours across states and varied landscapes.", icon: MapPin },
   { title: "Six Days Packages", desc: "Our most comprehensive itineraries for the ultimate vacation.", icon: MapPin },
   { title: "Train Packages", desc: "Specialized train routes covering major Indian hubs like Delhi, Goa, and Mumbai.", icon: Train },
+];
+
+const packageComparison = [
+  { name: "Kerala Backwaters & Munnar", duration: "3–4 Days", highlights: "Tea gardens, Alappuzha houseboat, Kochi sightseeing", price: "From ₹12,999", idealFor: "Families & Honeymoons" },
+  { name: "Goa Beach & Heritage", duration: "2–4 Days", highlights: "North & South Goa beaches, forts, private transfers", price: "From ₹8,999", idealFor: "Friends & College Groups" },
+  { name: "Agra & Golden Triangle (Train)", duration: "4–6 Days", highlights: "Taj Mahal, Delhi landmarks, Jaipur forts", price: "From ₹9,499", idealFor: "Students & Families" },
+  { name: "Manali & Himalayas", duration: "5–6 Days", highlights: "Solang Valley, Rohtang pass, Kullu sightseeing", price: "From ₹15,799", idealFor: "Adventure & Couples" },
+  { name: "Dubai City Break", duration: "4–5 Days", highlights: "Burj Khalifa, Desert Safari, Marina Dhow Cruise, Visa", price: "From ₹39,999", idealFor: "Families & Corporates" },
+  { name: "Maldives Island Escape", duration: "4–5 Days", highlights: "Beach or water villa stay, speedboat transfers, meals", price: "From ₹54,999", idealFor: "Honeymoons & Luxury" },
+];
+
+const bookingHighlights = [
+  "Transparent per-person or group pricing with zero hidden charges",
+  "Sanitized, chauffeur-driven tourist vehicles from Mannarkkad & Palakkad",
+  "Handpicked hotels, resorts, and houseboats vetted for safety and hygiene",
+  "Dedicated 24/7 travel support from departure until you return home",
 ];
 
 export function TourPackages() {
@@ -23,7 +39,7 @@ export function TourPackages() {
           <div className="max-w-2xl">
             <p className="text-accent font-semibold tracking-widest text-xs uppercase mb-3">Itineraries Designed For You</p>
             <h2 className="font-display text-4xl sm:text-5xl text-foreground mb-6">
-              Tour Packages & <span className="text-gradient-brand">Destinations</span>
+              Tour Packages &amp; <span className="text-gradient-brand">Destinations</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
               From quick weekend escapes to immersive cultural journeys, explore our extensive range of domestic and train packages tailored to your schedule.
@@ -68,6 +84,74 @@ export function TourPackages() {
             >
               Contact our experts <ArrowRight size={14} />
             </Link>
+          </div>
+        </div>
+
+        {/* Extractable Package Comparison Table + Inclusions List */}
+        <div className="mt-16 sm:mt-20 grid lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-8 rounded-3xl bg-background border border-border shadow-soft overflow-hidden">
+            <div className="p-6 sm:p-8 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-display text-2xl sm:text-3xl text-foreground">
+                  Popular Tour Package Price Guide
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Compare starting rates and durations across our top domestic and international trips.
+                </p>
+              </div>
+              <Link to="/contact" className="text-sm font-semibold text-accent hover:text-accent-glow inline-flex items-center gap-1 shrink-0">
+                Get exact quote <ArrowRight size={14} />
+              </Link>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-border bg-muted/40 text-foreground">
+                    <th scope="col" className="py-3.5 px-6 font-semibold">Package</th>
+                    <th scope="col" className="py-3.5 px-4 font-semibold">Duration</th>
+                    <th scope="col" className="py-3.5 px-4 font-semibold">Key Highlights</th>
+                    <th scope="col" className="py-3.5 px-4 font-semibold">Starting Price</th>
+                    <th scope="col" className="py-3.5 px-6 font-semibold">Best For</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {packageComparison.map((row) => (
+                    <tr key={row.name} className="hover:bg-muted/20 transition-colors">
+                      <td className="py-4 px-6 font-medium text-foreground">{row.name}</td>
+                      <td className="py-4 px-4 text-muted-foreground whitespace-nowrap">{row.duration}</td>
+                      <td className="py-4 px-4 text-muted-foreground">{row.highlights}</td>
+                      <td className="py-4 px-4 font-semibold text-accent whitespace-nowrap">{row.price}</td>
+                      <td className="py-4 px-6 text-muted-foreground whitespace-nowrap">{row.idealFor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 rounded-3xl bg-background border border-border shadow-soft p-6 sm:p-8">
+            <h3 className="font-display text-2xl text-foreground mb-3">
+              What&apos;s Included in Every Trip
+            </h3>
+            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+              Every Packlogue Holidays booking from Palakkad and Kerala includes complete end-to-end care:
+            </p>
+            <ul className="space-y-4">
+              {bookingHighlights.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-foreground">
+                  <CheckCircle2 size={18} className="text-accent shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 pt-6 border-t border-border">
+              <Link
+                to="/packages-overview"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-glow transition-colors"
+              >
+                Browse all 100+ routes <ArrowRight size={15} />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
