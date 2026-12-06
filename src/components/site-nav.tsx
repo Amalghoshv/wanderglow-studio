@@ -166,8 +166,22 @@ export function SiteNav() {
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none translate-x-full"
         )}
       >
-        {/* Close button inside the overlay — always visible */}
-        <div className="absolute top-4 right-4 z-50">
+        {/* Top row inside the overlay — logo and close button */}
+        <div className="absolute top-0 inset-x-0 z-50 flex items-center justify-between px-6 py-3">
+          <Link
+            to="/"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2"
+            aria-label="Packlogue Holidays Home"
+          >
+            <img
+              src={logoMark}
+              alt="Packlogue Holidays"
+              className="h-10 w-auto"
+              width={160}
+              height={113}
+            />
+          </Link>
           <button
             onClick={() => setOpen(false)}
             aria-label="Close menu"
