@@ -131,6 +131,14 @@ async function run() {
       );
     }
 
+    const googleCode = process.env.VITE_GOOGLE_VERIFICATION;
+    if (googleCode) {
+      pageHtml = pageHtml.replace(
+        "</head>",
+        `    <meta name="google-site-verification" content="${escapeAttr(googleCode)}" />\n  </head>`,
+      );
+    }
+
     const gaId = process.env.VITE_GA_MEASUREMENT_ID;
     if (gaId) {
       const gaSnippet = `\n    <script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>\n    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${escapeAttr(gaId)}');</script>`;

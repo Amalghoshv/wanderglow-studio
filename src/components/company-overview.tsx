@@ -82,7 +82,7 @@ export function CompanyOverview() {
             </h2>
             
             <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-              Based in Mannarkkad, Palakkad, Packlogue Holidays is a trusted travel agency dedicated to crafting personalized and seamless tour experiences for individuals, families, college groups, and corporate teams across Kerala and India.
+              Based in Mannarkkad, Palakkad, Packlogue (Packlogue Holidays) is a trusted travel agency dedicated to crafting personalized and seamless tour experiences for individuals, families, college groups, and corporate teams across Kerala and India.
             </p>
             
             <p className="text-muted-foreground text-lg mb-10 leading-relaxed">

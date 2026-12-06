@@ -90,6 +90,11 @@ export function SEO() {
       upsertMeta("name", "msvalidate.01", bingCode);
     }
 
+    const googleCode = import.meta.env.VITE_GOOGLE_VERIFICATION;
+    if (googleCode) {
+      upsertMeta("name", "google-site-verification", googleCode);
+    }
+
     const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
     if (gaId && !document.getElementById("ga4-gtag")) {
       const script = document.createElement("script");
