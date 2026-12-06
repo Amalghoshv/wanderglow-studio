@@ -167,9 +167,7 @@ export function SiteFooter() {
         {/* Bottom bar */}
         <div className="mt-12 pt-5 border-t border-white/8 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/45">
           <p suppressHydrationWarning>© {new Date().getFullYear()} Packlogue Holidays. All rights reserved.</p>
-          <p>
-            Last updated: <time dateTime="2026-12-05">05 Dec 2026</time> · Designed for wanderers, by wanderers.
-          </p>
+          <p>Designed for wanderers, by wanderers.</p>
         </div>
       </div>
     </footer>
